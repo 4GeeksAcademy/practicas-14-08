@@ -218,7 +218,7 @@ export const addBooksFavs = async (book_id) => {
   }
 }
 
-export const getBooksFavorites = async () => {
+export const getFavorites = async () => {
   try {
     const response = await fetch(`${urlApi}/api/favorites/`, {
       method: 'GET',
@@ -252,7 +252,7 @@ export const deleteBookFav = async (book_id) => {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
-        'Authentization': `Bearer ${localStorage.getItem('token')}`
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
     })
     
@@ -270,3 +270,73 @@ export const deleteBookFav = async (book_id) => {
     return {error: error.message}
   }
 }
+
+export const deleteAuthorFav = async (author_id) => {
+  try {
+    const response = await fetch(`${urlApi}/api/favorites/author/${author_id}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    })
+    
+    const data = await response.json()
+    if (!response.ok) {
+      return {
+        success: false,
+        error: data.error || data.msg || 'Error desconocido',
+      }
+    }
+    return {
+      success: true
+    }
+  } catch (error) {
+    return {error: error.message}
+  }
+}
+
+export const addAuthorFavs = async (author_id) => {
+  try {
+    const response = await fetch(`${urlApi}/api/favorites/author/${author_id}`, {
+      method: 'POST',
+      headers: {
+        "Content-Type": "application/json",
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    })
+    if (!response.ok) {
+      return {
+        success: false,
+        error: data.error || data.msg || "Error desconocido",
+        status: response.status,
+      }
+    }
+    return {
+      success: true
+    }
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message
+    }
+  }
+}
+
+export const getUser = async () => {
+  try {
+    const response = await fetch(`${urlApi}/api/users/profile`,{
+      method: 'GET',
+      headers: {
+        "Content-Type": "application/json",
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    });
+    const data = response.json();
+
+    return data;
+
+  } catch (error) {
+    return {error: error.msg}
+  }
+};

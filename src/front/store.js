@@ -1,6 +1,7 @@
 export const initialStore=()=>{
   return{
-    favorites: []
+    favorites: [],
+    user: null
   }
 }
 
@@ -11,6 +12,11 @@ export default function storeReducer(store, action = {}) {
         ...store,
         favorites: action.payload
       };
+      case 'user':
+        return{
+          ...store,
+          user: action.payload
+        }
       
     
     default:

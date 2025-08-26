@@ -1,22 +1,30 @@
-import React, { useEffect, useState } from "react";
 import styles from "../styles/books.module.css";
-import { addBooksFavs, deleteBookFav } from "../service/service.api";
+import { addBooksFavs, deleteBookFav, getFavorites } from "../service/service.api";
 import useGlobalReducer from "../hooks/useGlobalReducer";
 
 export const CardBooks = ({ book }) => {
-
-   const [inFavorite, setInFavorite] = useState(false)
-   const { store } = useGlobalReducer()
+  
+  const { store, dispatch } = useGlobalReducer()
+  
+  if (!store.favorites.books) {
+    return <p>Loading....</p>
+  }
+   
+  const inFavorite = store.favorites?.books.some(b => b.id === book.id)
 
    const handleInFavorite = async () => {
-    if (store.favorites?.books.includes(book.id)) {
+    if (inFavorite) {
       await deleteBookFav(book.id)
-      setInFavorite(false)
       
     } else {
       await addBooksFavs(book.id)
-      setInFavorite(true)
     }
+
+    const dataExtract = await getFavorites()
+        dispatch({
+          type: 'favorites',
+          payload: dataExtract.favorites
+        })
   }
   
 

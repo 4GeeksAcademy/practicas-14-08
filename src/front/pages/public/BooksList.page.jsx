@@ -1,31 +1,18 @@
 import { useEffect, useState } from "react";
-import { getBooks, getBooksFavorites } from "../../service/service.api";
+import { getBooks } from "../../service/service.api";
 import { CardBooks } from "../../components/CardBooks";
-import styles from '../../styles/books.module.css'
-import useGlobalReducer from "../../hooks/useGlobalReducer";
+
 
 export const BooksList = () => {
   const [books, setBooks] = useState([]);
-  const {store, dispatch} = useGlobalReducer()
- 
-
+  
   const bookExtract = async () => {
     const data = await getBooks();
     setBooks(data);
   };
 
- 
-  const favExtract = async () => {
-    const dataExtract = await getBooksFavorites()
-    dispatch({
-      type: 'favorites',
-      payload: dataExtract.favorites
-    })
-  }
-
   useEffect(() => {
     bookExtract();
-    favExtract()
   }, []);
 
   

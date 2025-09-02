@@ -12,11 +12,17 @@ export default function storeReducer(store, action = {}) {
         ...store,
         favorites: action.payload
       };
-      case 'user':
+      case 'userImage':
+        return{
+          ...store,
+          user: {...store.user, image: action.payload}
+        }
+        case 'user':
         return{
           ...store,
           user: action.payload
         }
+      
       
     
     default:

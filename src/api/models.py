@@ -2,7 +2,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import String, Boolean, Table, Column, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from flask_bcrypt import generate_password_hash, check_password_hash
-from typing import List
+from typing import List, Optional
 
 db = SQLAlchemy()
 
@@ -27,6 +27,7 @@ class User(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     password: Mapped[str] = mapped_column(nullable=False)
+    image: Mapped[Optional[str]] = mapped_column(String(255))
 
     fav_authors: Mapped[List['Author']] = relationship(secondary='favorites_author')
     fav_books: Mapped[List['Book']] = relationship(secondary='favorites_books')
@@ -41,6 +42,7 @@ class User(db.Model):
         return {
             "id": self.id,
             "email": self.email,
+            "image": self.image,
             'fav_authors': [a.serialize() for a in self.fav_authors],
             'fav_books': [b.serialize() for b in self.fav_books]
         }

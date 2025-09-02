@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: cedc1cdf9870
+Revision ID: c0f2f3ac000d
 Revises: 
-Create Date: 2025-08-18 16:10:50.730546
+Create Date: 2025-09-02 16:24:21.686021
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'cedc1cdf9870'
+revision = 'c0f2f3ac000d'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -27,14 +27,15 @@ def upgrade():
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('email', sa.String(length=120), nullable=False),
     sa.Column('password', sa.String(), nullable=False),
+    sa.Column('image', sa.String(length=255), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email')
     )
     op.create_table('books',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('title', sa.String(length=120), nullable=False),
-    sa.Column('cover', sa.String(length=120), nullable=False),
-    sa.Column('description', sa.String(length=120), nullable=False),
+    sa.Column('title', sa.String(length=255), nullable=False),
+    sa.Column('cover', sa.String(length=255), nullable=False),
+    sa.Column('description', sa.String(length=255), nullable=False),
     sa.Column('author_id', sa.Integer(), nullable=False),
     sa.ForeignKeyConstraint(['author_id'], ['authors.id'], ),
     sa.PrimaryKeyConstraint('id')

@@ -340,3 +340,36 @@ export const getUser = async () => {
     return {error: error.msg}
   }
 };
+
+export const uploadImage = async (file) => {
+  const formData = new FormData();
+    formData.append('file', file);
+
+  try {
+    const response = await fetch(`${urlApi}/api/users/upload-img`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: formData
+
+    })
+    if (!response.ok) {
+      return {
+        success: false,
+        error: data.error || data.msg || "Error desconocido",
+        status: response.status,
+      }
+    }
+    const data = await response.json()
+    return {
+      success: true,
+      data: data
+    }
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message
+    }
+  }
+}

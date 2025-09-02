@@ -1,4 +1,6 @@
 from flask import Blueprint, jsonify, request
+import cloudinary
+import cloudinary.uploader
 from flask_cors import CORS
 from ..models import User, db
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
@@ -6,6 +8,24 @@ from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identi
 user_bp = Blueprint('users', __name__, url_prefix='/users')
 
 CORS(user_bp)
+
+@user_bp.route('/upload-img', methods=['POST'])
+@jwt_required()
+def upload_img():
+    user_id = get_jwt_identity()
+    file = request.files.get('file')
+    user = db.session.get(User, int(user_id))
+
+    if not file:
+        return jsonify({'msg': 'Por favor introduce tu url'}), 400
+    
+    upload_result = cloudinary.uploader.upload(file)
+    user.image = upload_result["secure_url"]
+
+    db.session.commit()
+
+    return jsonify({'msg': 'Imagen subida', 'imageURL': upload_result["secure_url"]}), 200
+
 
 @user_bp.route('/', methods=['POST'])
 def sign_up():
@@ -86,7 +106,6 @@ def update_user(user_id):
     if not user:
         return jsonify({'msg': 'No hay ningun usuario con esa referencia'}), 404
 
-    
     user.email = data.get('email', user.email)
 
     db.session.commit()
